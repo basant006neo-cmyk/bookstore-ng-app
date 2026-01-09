@@ -1,0 +1,47 @@
+<mat-card>
+  <h2>📚 Manage Books</h2>
+
+  <div class="btnContainer">
+    <button
+      mat-raised-button
+      color="primary"
+      class="add-btn"
+      (click)="openAdd()"
+    >
+      <mat-icon>add</mat-icon> Add New Book
+    </button>
+  </div>
+
+  <table class="admin-table">
+    <tr>
+      <th>Sn</th>
+      <th>Image</th>
+      <th>Title</th>
+      <th>Author</th>
+      <th>Price</th>
+      <th>Stock</th>
+      <th>Actions</th>
+    </tr>
+
+    <tr *ngFor="let book of books; let i = index">
+      <td>{{ i + 1 }}</td>
+      <td>
+        <img
+          [src]="'http://localhost:3000/uploads/' + book.image"
+          class="thumb"
+        />
+      </td>
+      <td>{{ book.title }}</td>
+      <td>{{ book.author }}</td>
+      <td>₹{{ book.price }}</td>
+      <td>{{ book.stock }}</td>
+      <td>
+        <button mat-button color="primary" (click)="openEdit(book)">
+          Edit
+        </button>
+
+        <!-- <button mat-button color="warn" (click)="deleteBook(book)" >Delete</button> -->
+      </td>
+    </tr>
+  </table>
+</mat-card>

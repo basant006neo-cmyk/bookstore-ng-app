@@ -1,0 +1,58 @@
+<h2 mat-dialog-title>{{ data ? "Edit Book" : "Add Book" }}</h2>
+<form [formGroup]="form" (submit)="save()">
+  <mat-dialog-content>
+    <mat-form-field class="full">
+      <mat-label>Title</mat-label>
+      <input matInput formControlName="title" />
+      <mat-error *ngIf="submitted && form.get('title')?.invalid">
+        Title is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="full">
+      <mat-label>Author</mat-label>
+      <input matInput formControlName="author" />
+      <mat-error *ngIf="submitted && form.get('author')?.invalid">
+        Author is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="full">
+      <mat-label>Price</mat-label>
+      <input matInput type="number" formControlName="price" />
+      <mat-error *ngIf="submitted && form.get('price')?.invalid">
+        Enter valid price
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="full">
+      <mat-label>Stock</mat-label>
+      <input matInput type="number" formControlName="stock" />
+      <mat-error *ngIf="submitted && form.get('stock')?.invalid">
+        Enter valid stock
+      </mat-error>
+    </mat-form-field>
+
+    <div class="upload-box">
+      <input type="file" (change)="onFileSelect($event)" />
+      <span *ngIf="submitted && !file && !data?.image" class="error">
+        Image is required
+      </span>
+
+      <img
+        *ngIf="data?.image"
+        [src]="'http://localhost:3000/uploads/' + data.image" width="80" height="80"
+      />
+    </div>
+
+    <!-- <mat-form-field class="full">
+    <mat-label>Image URL</mat-label>
+    <input matInput formControlName="image" />
+  </mat-form-field> -->
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close>Cancel</button>
+    <button mat-raised-button color="primary">Save</button>
+  </mat-dialog-actions>
+</form>

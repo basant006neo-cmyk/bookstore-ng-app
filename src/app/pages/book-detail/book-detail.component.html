@@ -1,0 +1,50 @@
+<div class="book-detail" *ngIf="book">
+  <div class="image">
+    <img [src]="'http://localhost:3000/uploads/' + book.image" />
+  </div>
+
+  <div class="info">
+    <h1>{{ book.title }}</h1>
+    <h3>{{ book.author }}</h3>
+
+    <div class="price">₹{{ book.price }}</div>
+
+    <div class="stock" [class.out]="book.stock == 0">
+      {{ book.stock && book.stock > 0 ? "In Stock" : "Out of Stock" }}
+    </div>
+
+    <div>
+      Lorem, ipsum dolor sit amet consectetur adipisicing elit. Veniam error
+      soluta, libero explicabo sit quibusdam. Temporibus, nostrum sunt sint
+      delectus laborum placeat eveniet modi reprehenderit fuga maiores labore
+      quia rerum magnam dolor vel voluptas corporis itaque officiis vitae
+      suscipit ab, veritatis facilis fugiat voluptatibus? Enim quisquam fuga
+      beatae nesciunt necessitatibus, suscipit quidem eum sit sint sapiente
+      harum quas perspiciatis. Libero architecto a, amet sapiente ratione
+      doloremque in ab totam velit est cumque? Ratione quam aliquam delectus
+      laboriosam nihil dolore eaque corporis, maxime odio similique repudiandae
+      nesciunt aspernatur numquam ipsum saepe voluptatem non ea! Fuga, tempore.
+      Animi non dolor atque dicta.
+    </div>
+
+    <div>
+      Lorem ipsum dolor sit, amet consectetur adipisicing elit. Dolore magnam
+      atque neque et quis sunt aut qui sint voluptates autem. Inventore ab
+      accusamus voluptatibus id, veritatis hic aliquid possimus maiores facilis,
+      quasi assumenda dolorem. Corrupti incidunt commodi quos nihil illo.
+    </div>
+
+    <div class="actions">
+      <!-- <input type="number" [(ngModel)]="qty" min="1" /> -->
+      <!-- <button mat-raised-button color="primary">Add to Cart</button> -->
+      <button
+        mat-raised-button
+        color="primary"
+        [disabled]="inCart"
+        (click)="onAddCart(book)"
+      >
+        {{ inCart ? "Added in Cart" : "Add to Cart" }}
+      </button>
+    </div>
+  </div>
+</div>

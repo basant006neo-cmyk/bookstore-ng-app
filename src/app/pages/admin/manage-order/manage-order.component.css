@@ -1,0 +1,72 @@
+.full {
+  width: 100%;
+}
+
+.form-card {
+  margin-bottom: 24px;
+}
+
+.thumb {
+  width: 40px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-table th, .admin-table td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+}
+
+.cod {
+  background: #e3f2fd;
+  color: #0d47a1;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+/* .status-select {
+  min-width: 120px;
+  font-weight: 600;
+} */
+
+.status-select {
+  min-width: 120px;
+  font-weight: 500;
+  border-radius: 6px;
+}
+
+/* CONFIRMED = Orange */
+.status-confirmed .mat-select-trigger {
+  background: #fff3e0;
+  color: #e65100;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+/* SHIPPED = Blue */
+.status-shipped .mat-select-trigger {
+  background: #e3f2fd;
+  color: #0d47a1;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+/* DELIVERED = Green */
+.status-delivered .mat-select-trigger {
+  background: #e8f5e9;
+  color: #1b5e20;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+
+.order-card {
+  padding: 24px;
+}

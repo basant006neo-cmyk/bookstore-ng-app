@@ -1,0 +1,76 @@
+.order-container {
+  max-width: 900px;
+  margin: auto;
+  padding: 24px;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.order-header h2 {
+  margin: 0;
+}
+
+.date {
+  color: gray;
+  font-size: 14px;
+}
+
+.status {
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.status.confirmed { background: #e3f2fd; color: #1976d2; }
+.status.shipped   { background: #fff8e1; color: #ff8f00; }
+.status.delivered { background: #e8f5e9; color: #2e7d32; }
+.status.cancelled { background: #ffebee; color: #c62828; }
+
+.order-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.order-item img {
+  width: 90px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.item-info {
+  flex: 1;
+}
+
+.item-info h3 {
+  margin: 0;
+}
+
+.item-total {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.summary {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  font-size: 20px;
+  font-weight: bold;
+  border-top: 2px solid #eee;
+  margin-top: 20px;
+}
+
+.amount {
+  color: #3f51b5;
+}

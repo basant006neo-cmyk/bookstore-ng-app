@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { BOOKS } from './data/books';
+import { LoaderService } from './core/loader.service';
 
 @Component({
   selector: 'app-root',
@@ -6,5 +8,8 @@ import { Component } from '@angular/core';
   styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  title = 'book-store';
+ books = BOOKS
+
+ constructor(public loader: LoaderService) {}
+
 }

@@ -1,0 +1,32 @@
+<mat-sidenav-container class="admin-container">
+
+  <mat-sidenav mode="side" opened class="sidenav">
+
+    <div class="admin-logo">
+      📚 <span>BookNest Admin</span>
+    </div>
+
+    <a mat-button routerLink="/admin/books" routerLinkActive="active">
+      <mat-icon>menu_book</mat-icon>
+      Manage Books
+    </a>
+
+    <a mat-button routerLink="/admin/orders" routerLinkActive="active">
+      <mat-icon>shopping_cart</mat-icon>
+      Manage Orders
+    </a>
+
+    <a mat-button routerLink="/admin/users" routerLinkActive="active">
+      <mat-icon>group</mat-icon>
+      Manage Users
+    </a>
+
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <div class="admin-content">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+
+</mat-sidenav-container>

@@ -1,0 +1,46 @@
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+}
+
+.btnContainer {
+  display: flex;
+  width: 100%;
+  justify-content: flex-end;
+}
+
+.add-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  max-width: 200px;
+  margin-right: 10px;
+}
+
+.success-snackbar {
+  background: #4caf50;
+  color: white;
+  font-weight: 500;
+}
+
+
+.error-snackbar {
+  background: #f44336;
+  color: white;
+  font-weight: 500;
+}
+
+.thumb {
+  width: 50px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 4px;
+}

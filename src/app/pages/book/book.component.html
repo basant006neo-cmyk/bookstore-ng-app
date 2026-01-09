@@ -1,0 +1,44 @@
+<div class="page-container">
+  <h2>📚 All Books</h2>
+
+  <!-- Search bar -->
+  <!-- <mat-form-field appearance="outline" class="search">
+    <mat-label>Search books</mat-label>
+    <input matInput [(ngModel)]="search" />
+  </mat-form-field> -->
+
+  <!-- Grid -->
+  <div class="book-grid">
+    <mat-card *ngFor="let book of filteredBooks" class="book-card">
+      <img mat-card-image [src]="'http://localhost:3000/uploads/' + book.image" />
+
+      <mat-card-content>
+        <h3>{{ book.title }}</h3>
+        <p class="author">{{ book.author }}</p>
+        <p class="price">₹{{ book.price }}</p>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button
+          mat-raised-button
+          color="primary"
+          [routerLink]="['/books', book.id]"
+        >
+          View
+        </button>
+        <!-- <button mat-button color="accent" (click)="onAddCart(book)">
+          Add to Cart
+        </button> -->
+
+        <button
+         mat-button 
+          color="accent"
+          [disabled]="isInCart(book.id)"
+          (click)="onAddCart(book)"
+        >
+          {{ isInCart(book.id) ? "Added in Cart" : "Add to Cart" }}
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

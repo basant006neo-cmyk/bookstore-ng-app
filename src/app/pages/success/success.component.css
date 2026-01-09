@@ -1,0 +1,39 @@
+.success-wrapper {
+  min-height: calc(100vh - 56px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f4f6f8;
+}
+
+.success-card {
+  text-align: center;
+  padding: 60px;
+  max-width: 440px;
+  border-radius: 12px;
+}
+
+.success-img {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.icon {
+  font-size: 64px;
+  color: #4caf50;
+  margin: 12px 0;
+}
+
+h1 {
+  margin: 12px 0;
+}
+
+.subtitle {
+  color: #3f51b5;
+  font-weight: 600;
+}
+
+.info {
+  color: #555;
+  margin-bottom: 24px;
+}

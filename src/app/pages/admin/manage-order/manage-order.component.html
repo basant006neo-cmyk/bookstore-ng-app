@@ -1,0 +1,68 @@
+<mat-card class="order-card " >
+  <h2>📦 All Orders</h2>
+
+<table mat-table [dataSource]="orders" class="full">
+
+  <!-- ID -->
+  <ng-container matColumnDef="id">
+    <th mat-header-cell *matHeaderCellDef>#</th>
+    <td mat-cell *matCellDef="let o">{{ o.id }}</td>
+  </ng-container>
+
+  <!-- Customer -->
+  <ng-container matColumnDef="customer">
+    <th mat-header-cell *matHeaderCellDef>Customer</th>
+    <td mat-cell *matCellDef="let o">
+      {{ o.user.name }} <br>
+      <small>{{ o.user.email }}</small>
+    </td>
+  </ng-container>
+
+  <!-- Total -->
+  <ng-container matColumnDef="total">
+    <th mat-header-cell *matHeaderCellDef>Total</th>
+    <td mat-cell *matCellDef="let o">₹{{ o.total }}</td>
+  </ng-container>
+
+  <!-- Payment -->
+  <ng-container matColumnDef="payment">
+    <th mat-header-cell *matHeaderCellDef>Payment</th>
+    <td mat-cell *matCellDef="let o">
+      {{ o.paymentMethod }}
+    </td>
+  </ng-container>
+
+  <!-- Status -->
+  <ng-container matColumnDef="status">
+    <th mat-header-cell *matHeaderCellDef>Status</th>
+    <td mat-cell *matCellDef="let o">
+      <mat-select [value]="o.status" (selectionChange)="updateStatus(o.id, $event.value)"  [ngClass]="getStatusClass(o.status)" class="status-select" >
+        <mat-option value="CONFIRMED">Confirmed</mat-option>
+        <mat-option value="SHIPPED">Shipped</mat-option>
+        <mat-option value="DELIVERED">Delivered</mat-option>
+      </mat-select>
+    </td>
+  </ng-container>
+
+  <!-- Date -->
+  <ng-container matColumnDef="date">
+    <th mat-header-cell *matHeaderCellDef>Date</th>
+    <td mat-cell *matCellDef="let o">
+      {{ o.createdAt | date:'short' }}
+    </td>
+  </ng-container>
+
+  <!-- Items -->
+  <ng-container matColumnDef="items">
+    <th mat-header-cell *matHeaderCellDef>Items</th>
+    <td mat-cell *matCellDef="let o">
+      {{ o.orderItems.length }} book 
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+</table>
+
+</mat-card>

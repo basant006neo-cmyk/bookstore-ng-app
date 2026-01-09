@@ -1,0 +1,67 @@
+<!-- <h2>Your Online Book Store</h2>
+
+  <div class="book-grid">
+    <mat-card *ngFor="let book of books">
+      <img mat-card-image [src]="book.image" />
+
+      <mat-card-content>
+        <h3>{{ book.title }}</h3>
+        <p>{{ book.author }}</p>
+        <p class="price">₹{{ book.price }}</p>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button mat-raised-button color="primary">View</button>
+        <button mat-button>Add to Cart</button>
+      </mat-card-actions>
+    </mat-card>
+  </div> -->
+
+<div class="page-container">
+  <!-- Banner -->
+  <div class="hero">
+    <h1>📚 BookNest</h1>
+    <p>Your Online Book Store</p>
+  </div>
+
+  <!-- Books Grid -->
+  <div class="book-grid">
+    <mat-card *ngFor="let book of books" class="book-card">
+      <img mat-card-image  [src]="'http://localhost:3000/uploads/' + book.image"/>
+
+      <mat-card-content>
+        <h3>{{ book.title }}</h3>
+        <p class="author">{{ book.author }}</p>
+        <p class="price">₹{{ book.price }}</p>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button
+          mat-raised-button
+          color="primary"
+          [routerLink]="['/books', book.id]"
+        >
+          View
+        </button>
+        <!-- <button mat-button color="accent"  (click)="onAddCart(book)" >Add to Cart</button> -->
+
+        <button
+          mat-button
+          color="accent"
+          [disabled]="isInCart(book.id)"
+          (click)="onAddCart(book)"
+        >
+          {{ isInCart(book.id) ? "Added in Cart" : "Add to Cart" }}
+        </button>
+      </mat-card-actions>
+    </mat-card>
+
+    <div class="book-card view-more" (click)="goToBooks()">
+      <div class="view-more-content">
+        <mat-icon>library_books</mat-icon>
+        <h3>View More</h3>
+        <p>Explore all books</p>
+      </div>
+    </div>
+  </div>
+</div>

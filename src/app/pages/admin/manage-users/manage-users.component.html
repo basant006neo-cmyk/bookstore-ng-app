@@ -1,0 +1,62 @@
+<mat-card class="users-card">
+  <h2 class="title"><mat-icon>group</mat-icon> Manage Users</h2>
+
+  <table class="users-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let user of users">
+        <td>
+          <div class="user-name">
+            <mat-icon>person</mat-icon> {{ user.name }}
+          </div>
+        </td>
+
+        <td>{{ user.email }}</td>
+
+        <td>
+          {{ user.role }}
+        </td>
+
+        <td>
+          <span
+            class="status"
+            [ngClass]="user.status === 'ACTIVE' ? 'active' : 'blocked'"
+          >
+            {{ user.status }}
+          </span>
+        </td>
+
+        <td>
+          <button
+            mat-raised-button
+            color="warn"
+            *ngIf="user.status === 'ACTIVE'"
+            (click)="changeStatus(user)"
+            [disabled]="user.id === currentUserId"
+          >
+            Block
+          </button>
+
+          <button
+            mat-raised-button
+            color="primary"
+            *ngIf="user.status === 'BLOCKED'"
+            (click)="changeStatus(user)"
+            [disabled]="user.id === currentUserId"
+          >
+            Unblock
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</mat-card>

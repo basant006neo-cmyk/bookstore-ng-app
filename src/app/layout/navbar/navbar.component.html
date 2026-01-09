@@ -1,0 +1,46 @@
+<mat-toolbar color="primary" class="navbar">
+  <span class="logo"> 📚 BookNest </span>
+
+  <span class="spacer"></span>
+
+  <a
+    mat-button
+    routerLink="/"
+    routerLinkActive="active-link"
+    [routerLinkActiveOptions]="{ exact: true }"
+    >Home</a
+  >
+  <a mat-button routerLink="/books" routerLinkActive="active-link">Books</a>
+  <!-- <a mat-button routerLink="/cart">Cart</a> -->
+  <a mat-button routerLink="/cart" routerLinkActive="active-link">
+    <mat-icon>shopping_cart</mat-icon>
+    Cart
+    <span class="badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
+  </a>
+
+  <a mat-button routerLink="/orders" *ngIf="user" routerLinkActive="active-link"
+    >Orders</a
+  >
+
+  <a
+    mat-button
+    routerLink="/admin/books"
+    *ngIf="user?.role === 'ADMIN'"
+    routerLinkActive="active-link"
+    >Admin</a
+  >
+
+  <span class="spacer"></span>
+
+  <button mat-raised-button color="accent" routerLink="/login" *ngIf="!user">
+    Login
+  </button>
+
+  <div *ngIf="user" class="user-box"> 
+    Hi {{ user.name }} 
+  </div>
+
+  <button mat-raised-button color="warn" *ngIf="user" (click)="logout()">
+    Logout
+  </button>
+</mat-toolbar>

@@ -1,0 +1,29 @@
+.book-detail {
+  display: flex;
+  gap: 40px;
+  padding: 40px;
+}
+
+.image img {
+  width: 300px;
+  border-radius: 8px;
+}
+
+.price {
+  font-size: 28px;
+  color: #3f51b5;
+  margin: 10px 0;
+}
+
+.stock {
+  color: green;
+  font-weight: bold;
+}
+
+.stock.out {
+  color: red;
+}
+
+.actions {
+  margin-top: 20px;
+}

@@ -1,0 +1,37 @@
+<div class="page-container">
+  <h2>🛒 Your Cart</h2>
+
+  <mat-card *ngFor="let item of cart" class="cart-item">
+    <img [src]="'http://localhost:3000/uploads/' + item?.book?.image" />
+
+    <div class="details">
+      <h3>{{ item?.book?.title }}</h3>
+      <p>₹{{ item?.book?.price }}</p>
+      <p>Quantity: {{ item.qty }}</p>
+    </div>
+
+    <div class="subtotal">₹{{ (item?.book?.price || 0) * item.qty }}</div>
+
+    <button mat-icon-button color="warn" (click)="removeItem(item.id)">
+      <mat-icon>delete</mat-icon>
+    </button>
+  </mat-card>
+
+  <mat-card class="summary" *ngIf="cart.length > 0" >
+    <h3>Total: ₹{{ total }}</h3>
+    <button mat-raised-button color="primary" routerLink="/address">
+      Checkout (COD)
+    </button>
+  </mat-card>
+</div>
+
+
+<div class="empty-cart" *ngIf="cart.length === 0">
+  <mat-icon>shopping_cart</mat-icon>
+  <h3>Your cart is empty</h3>
+  <p>Add some books to get started 📚</p>
+
+  <button mat-raised-button color="primary" routerLink="/books">
+    Browse Books
+  </button>
+</div>
